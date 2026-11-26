@@ -1,4 +1,4 @@
-package com.hyao.learning.re.exception;
+package com.hyao.learning.exception;
 
 import lombok.Getter;
 import org.slf4j.helpers.MessageFormatter;

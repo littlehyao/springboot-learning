@@ -1,8 +1,6 @@
-package com.hyao.learning.re.advice;
+package com.hyao.learning.exception;
 
-import com.hyao.learning.re.exception.AppErrorCode;
-import com.hyao.learning.re.exception.AppException;
-import com.hyao.learning.re.model.ResponseData;
+import com.hyao.learning.response.ResponseData;
 import lombok.extern.slf4j.Slf4j;
 import org.jspecify.annotations.Nullable;
 import org.springframework.context.MessageSourceResolvable;

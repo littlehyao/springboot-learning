@@ -1,6 +1,5 @@
-package com.hyao.learning.re.advice;
+package com.hyao.learning.response;
 
-import com.hyao.learning.re.model.ResponseData;
 import org.springframework.core.MethodParameter;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -8,7 +7,7 @@ import org.springframework.http.converter.HttpMessageConverter;
 import org.springframework.http.converter.json.JacksonJsonHttpMessageConverter;
 import org.springframework.http.server.ServerHttpRequest;
 import org.springframework.http.server.ServerHttpResponse;
-import org.springframework.web.bind.annotation.ControllerAdvice;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseBodyAdvice;
 import tools.jackson.core.JacksonException;
 import tools.jackson.databind.ObjectMapper;
@@ -16,7 +15,7 @@ import tools.jackson.databind.ObjectMapper;
 /**
  * 响应体包装类。
  */
-@ControllerAdvice
+@RestControllerAdvice(basePackages = "com.hyao.learning.**.controller")
 public class ResponseWrapperAdvice implements ResponseBodyAdvice<Object> {
     private final ObjectMapper objectMapper;
 

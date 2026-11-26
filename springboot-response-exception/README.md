@@ -36,3 +36,7 @@
 - 为了防止代码中捕捉异常遗漏，建议在全局异常处理类中添加一个默认的异常处理方法 `handleException(Exception e)`，用于处理所有未被捕获的异常。
   
 - 统一约定，内部异常返回对应的 `400`/`500` 状态码，自定义异常照常返回 `200` 状态码，接口响应成功与否根据响应体中 `code` 判断，约定 `99999` 为响应成功，其他为响应失败。
+  
+## 扩展
+
+统一响应包装和全局异常处理是构建规范 RESTful API 的标准范式，我们可以将其封装成一个 starter 自动配置，以供其他模块依赖，详见 [starter 注册文件](src/main/resources/META-INF/spring/org.springframework.boot.autoconfig.AutoConfiguration.imports)。

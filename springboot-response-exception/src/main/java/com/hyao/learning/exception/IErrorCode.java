@@ -1,4 +1,4 @@
-package com.hyao.learning.re.exception;
+package com.hyao.learning.exception;
 
 public interface IErrorCode {
 

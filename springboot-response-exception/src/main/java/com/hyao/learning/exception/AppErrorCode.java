@@ -1,9 +1,9 @@
-package com.hyao.learning.re.exception;
+package com.hyao.learning.exception;
 
 /**
  * 应用异常码。
  */
-public enum AppErrorCode implements IErrorCode{
+public enum AppErrorCode implements IErrorCode {
     UNKNOWN("00000", "系统内部异常"),
     UNSUPPORTED_REQUEST_METHOD("10001", "不支持的请求方法: {}"),
     MISSING_PATH_VARIABLE("10002", "路径参数缺失: {}"),

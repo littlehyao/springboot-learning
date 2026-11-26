@@ -1,7 +1,7 @@
-package com.hyao.learning.re.model;
+package com.hyao.learning.response;
 
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
-import com.hyao.learning.re.exception.IErrorCode;
+import com.hyao.learning.exception.IErrorCode;
 import lombok.Data;
 import org.slf4j.helpers.FormattingTuple;
 import org.slf4j.helpers.MessageFormatter;
