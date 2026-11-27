@@ -39,4 +39,4 @@
   
 ## 扩展
 
-统一响应包装和全局异常处理是构建规范 RESTful API 的标准范式，我们可以将其封装成一个 starter 自动配置，以供其他模块依赖，详见 [starter 注册文件](src/main/resources/META-INF/spring/org.springframework.boot.autoconfig.AutoConfiguration.imports)。
+统一响应包装和全局异常处理是构建规范 RESTful API 的标准范式，我们可以将其封装成一个 starter 自动配置，以供其他模块依赖，详见 [starter 注册文件](src/main/resources/META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports)。

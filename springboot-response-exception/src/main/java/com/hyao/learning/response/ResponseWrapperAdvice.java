@@ -7,20 +7,21 @@ import org.springframework.http.converter.HttpMessageConverter;
 import org.springframework.http.converter.json.JacksonJsonHttpMessageConverter;
 import org.springframework.http.server.ServerHttpRequest;
 import org.springframework.http.server.ServerHttpResponse;
+import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseBodyAdvice;
 import tools.jackson.core.JacksonException;
-import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 
 /**
  * 响应体包装类。
  */
-@RestControllerAdvice(basePackages = "com.hyao.learning.**.controller")
+@RestControllerAdvice(basePackages = "com.hyao.learning", annotations = RestController.class)
 public class ResponseWrapperAdvice implements ResponseBodyAdvice<Object> {
-    private final ObjectMapper objectMapper;
+    private final JsonMapper jsonMapper;
 
-    public ResponseWrapperAdvice(ObjectMapper objectMapper) {
-        this.objectMapper = objectMapper;
+    public ResponseWrapperAdvice(JsonMapper jsonMapper) {
+        this.jsonMapper = jsonMapper;
     }
 
     @Override
@@ -49,7 +50,7 @@ public class ResponseWrapperAdvice implements ResponseBodyAdvice<Object> {
         if (CharSequence.class.isAssignableFrom(returnType.getParameterType())) {
             response.getHeaders().setContentType(MediaType.APPLICATION_JSON);
             try {
-                return objectMapper.writeValueAsString(wrapped);
+                return jsonMapper.writeValueAsString(wrapped);
             } catch (JacksonException e) {
                 throw new RuntimeException("响应体序列化包装失败", e);
             }

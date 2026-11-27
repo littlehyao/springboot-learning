@@ -10,6 +10,7 @@ import org.springframework.boot.jackson.autoconfigure.JacksonAutoConfiguration;
 import org.springframework.context.annotation.Bean;
 import org.springframework.http.converter.json.JacksonJsonHttpMessageConverter;
 import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 
 @AutoConfiguration(after = JacksonAutoConfiguration.class)
 @ConditionalOnWebApplication(type = ConditionalOnWebApplication.Type.SERVLET)
@@ -20,8 +21,8 @@ public class WebAutoConfiguration {
      */
     @Bean
     @ConditionalOnMissingBean
-    public ResponseWrapperAdvice responseWrapperAdvice(ObjectMapper objectMapper) {
-        return new ResponseWrapperAdvice(objectMapper);
+    public ResponseWrapperAdvice responseWrapperAdvice(JsonMapper jsonMapper) {
+        return new ResponseWrapperAdvice(jsonMapper);
     }
 
     /**
